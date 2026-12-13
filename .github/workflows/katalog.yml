@@ -1,0 +1,18 @@
+name: Katalog guncelle
+on:
+  push:
+    paths: [yeni-arabalar.csv]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  birlestir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 birlestir.py
+      - run: |
+          git config user.name "katalog-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add catalogue.json
+          git diff --cached --quiet || (git commit -m "Katalog guncellendi" && git push)
